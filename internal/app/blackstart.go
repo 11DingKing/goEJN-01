@@ -147,8 +147,8 @@ func (s *Service) RequestGridConnection(blackStartID string) (domain.GridConnect
 	if offGrid {
 		loads := s.store.ListLoads()
 		shed, _ := domain.ShedLoadsByPriority(loads, 1, now)
-		for i := 1; i < len(shed); i++ {
-			s.store.PutLoad(shed[i])
+		for _, l := range shed {
+			s.store.PutLoad(l)
 		}
 		shedLoads = shed
 	}
